@@ -53,7 +53,7 @@ Claude Guard 通过 Mihomo 的 `dialer-proxy` 链式代理能力，在**不改�
 | [`tools/claude-guard.ps1`](tools/claude-guard.ps1) | Windows PowerShell 5.1 / 7+ | 熔断守护 | **Kill-Switch 启动守护**：启动前查出口 IP，运行中掉线或 IP 漂移自动强杀 Claude Code 防裸奔 |
 | [`tools/claude-guard.sh`](tools/claude-guard.sh) | macOS / Linux Bash | 熔断守护 | **Kill-Switch 启动守护**：零 `jq` 依赖，逻辑与 Windows 版一致 |
 | [`docs/five-layer-architecture.md`](docs/five-layer-architecture.md) | 架构参考笔记 | — | 三组五层分流、Mihomo DNS 防死锁与 Tailscale ACL v2 零信任网关备忘录 |
-| [`docs/account-ops-notes.md`](docs/account-ops-notes.md) | 账号运维备忘 | — | 云桌面 vs 住宅链式对比、Fail-Closed 熔断思路、支付/KYC 与用量节奏备忘（已去推广脱敏） |
+| [`docs/account-ops-notes.md`](docs/account-ops-notes.md) | 账号运维备忘 | — | 三大隔离路线对比（本地分流 / 云桌面 / 本机 VM 沙箱）、Fail-Closed 熔断思路、支付/KYC 与社区生态备忘 |
 
 ---
 
