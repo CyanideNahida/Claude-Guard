@@ -1,0 +1,63 @@
+// Claude Guard · Tailscale ACL v2 零信任角色隔离参考模板 (HuJSON)
+// 说明：
+//   - 个人终端不打 Tag（属于 autogroup:member），单向管理全网设备与家庭子网
+//   - tag:home-gw   : 家庭旁路网关，禁止向个人终端发起 SSH :22
+//   - tag:office-gw : 移动/办公网关，仅访问中继/规则分发端口，严禁触碰家庭子网与 NAS
+//   - tag:nas       : 家用存储，严格零出站权限（不出现在任何 src 中）
+//   - tag:relay     : 规则分发 / Peer Relay 节点，严格零出站权限
+//
+// 使用前请将下方子网网段与端口替换为你自己的实际环境。
+
+{
+  "tagOwners": {
+    "tag:home-gw": ["autogroup:admin"],
+    "tag:office-gw": ["autogroup:admin"],
+    "tag:nas": ["autogroup:admin"],
+    "tag:relay": ["autogroup:admin"]
+  },
+
+  "autoApprovers": {
+    "routes": {
+      // 替换为你的家庭局域网网段
+      "192.168.1.0/24": ["tag:home-gw"]
+    },
+    "exitNode": ["tag:home-gw"]
+  },
+
+  "grants": [
+    {
+      // 1. 个人终端（无 Tag）：单向管理全部设备、家庭子网与出口节点
+      "src": ["autogroup:member"],
+      "dst": ["*"],
+      "ip": ["*"]
+    },
+    {
+      // 2. 家庭旁路网关：仅允许访问中继规则分发端口与 NAS 挂载端口（禁 SSH :22）
+      "src": ["tag:home-gw"],
+      "dst": ["tag:relay"],
+      "ip": ["tcp:80", "tcp:443", "udp:40000"]
+    },
+    {
+      "src": ["tag:home-gw"],
+      "dst": ["tag:nas"],
+      "ip": ["tcp:445"]
+    },
+    {
+      // 3. 办公/便携网关：仅允许访问中继与规则端口，彻底隔离家庭 NAS 与家庭子网
+      "src": ["tag:office-gw"],
+      "dst": ["tag:relay"],
+      "ip": ["tcp:80", "tcp:443", "udp:40000"]
+    }
+    // 4. tag:nas 与 tag:relay 绝不作为 src 出现，确保失陷后零横向反连能力
+  ],
+
+  "ssh": [
+    {
+      // 个人终端 SSH 进入网关或中继节点时，启用 check 周期复验（免费版 12h）
+      "action": "check",
+      "src": ["autogroup:member"],
+      "dst": ["tag:home-gw", "tag:relay"],
+      "users": ["autogroup:nonroot", "root"]
+    }
+  ]
+}
