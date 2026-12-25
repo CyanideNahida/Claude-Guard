@@ -43,9 +43,11 @@ Claude Guard 通过 Mihomo 的 `dialer-proxy` 链式代理能力，在**不改�
 
 | 文件 | 适用客户端 | 规则数 | 说明 |
 | :--- | :--- | :---: | :--- |
-| [`scripts/claude-guard-desktop.js`](scripts/claude-guard-desktop.js) | Clash Verge Rev / Clash Party (Mihomo Party) | 64 条 | **推荐（桌面端最新版）**，包含完整域名、ASN 与补充 IP-CIDR |
-| [`scripts/claude-guard-android-flclash.js`](scripts/claude-guard-android-flclash.js) | FlClash (Android / 全平台) | 64 条 | **推荐（Android 端最新版）**，采用 `const main = (config) =>` 入口 |
+| [`scripts/claude-guard-desktop.js`](scripts/claude-guard-desktop.js) | Clash Verge Rev / Clash Party (Mihomo Party) | 64 条 | **轻量推荐（桌面端）**，开箱即用，包含完整域名、ASN 与补充 IP-CIDR |
+| [`scripts/claude-guard-android-flclash.js`](scripts/claude-guard-android-flclash.js) | FlClash (Android / 全平台) | 64 条 | **轻量推荐（Android 端）**，采用 `const main = (config) =>` 入口 |
+| [`scripts/claude-guard-5layer.js`](scripts/claude-guard-5layer.js) | Clash Verge Rev / Clash Party (Mihomo) | 五层可配 | **进阶省流版**：国内 AI 直连、GitHub/CDN/Google/OpenAI 大流量分离、WebRTC/QUIC 防泄露与遥测开关 |
 | [`scripts/archive/claude-guard-desktop-61rules.js`](scripts/archive/claude-guard-desktop-61rules.js) | Clash Verge Rev / Clash Party | 61 条 | 早期基线归档版（不含 `34.8.0.0/16`、`153.61.208.0/20`、`153.61.224.0/22` 三条 IP-CIDR） |
+| [`docs/five-layer-architecture.md`](docs/five-layer-architecture.md) | 架构参考笔记 | — | 三组五层分流、Mihomo DNS 防死锁与 Tailscale ACL v2 零信任网关备忘录 |
 
 ---
 
