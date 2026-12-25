@@ -1,0 +1,14 @@
+# Local proxy scripts containing personal credentials (never commit)
+*.local.js
+*.local.txt
+*.secret.js
+*.secret.txt
+.env
+.env.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
