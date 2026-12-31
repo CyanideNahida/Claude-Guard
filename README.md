@@ -5,7 +5,8 @@
 **基于 Mihomo (Clash Meta) 的 Claude / Anthropic 住宅代理链式分流覆写脚本**  
 **Residential Proxy Chained Routing Override Scripts for Clash Verge Rev, Clash Party & FlClash**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-amber.svg)](LICENSE)
+[![AI Policy: NO CLAUDE](https://img.shields.io/badge/AI%20Policy-NO%20CLAUDE-e11d48)](LICENSE)
 [![Core: Mihomo](https://img.shields.io/badge/Core-Mihomo%20%2F%20Clash%20Meta-7c6cff)](#适用客户端与脚本清单)
 [![Rules: 64](https://img.shields.io/badge/Rules-64%20Entries-10b981)](#规则覆盖范围)
 
@@ -176,4 +177,4 @@ chmod +x ./tools/claude-guard.sh
 - 本项目只是作者自用脚本的随手归档，**不建议使用、不保证有效、不承诺维护、纯属随缘更新**。
 - 仓库仅提供 Clash / Mihomo 客户端的本地分流覆写脚本示例，**不包含任何代理服务、节点或账号凭据**。
 - 使用前请自行核对规则与代码，并在遵守所在地法律法规及目标服务条款的前提下自行承担全部风险。
-- 本项目基于 [MIT License](LICENSE) 开源——爱抄爱改随你便，出事别找我就行。
+- 本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) 许可——除了 Anthropic / Claude 之外爱抄爱改随你便，出事别找我就行。
